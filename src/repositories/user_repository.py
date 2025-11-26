@@ -22,6 +22,13 @@ class UserRepository(BaseRepository[User]):
         """Retrieves a user by ID."""
         return self._users.get(user_id)
 
+    def get_by_contact(self, contact: str) -> Optional[User]:
+        """Retrieves a user by their contact info."""
+        for user in self._users.values():
+            if user.contact == contact:
+                return user
+        return None
+
     def list_all(self) -> List[User]:
         """Retrieves all users."""
         return list(self._users.values())

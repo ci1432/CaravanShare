@@ -48,6 +48,12 @@ class ReservationRepository(BaseRepository[Reservation]):
         reservation_ids = self._by_caravan.get(caravan_id, [])
         return [self._reservations[res_id] for res_id in reservation_ids]
 
+    def get_by_user_id(self, user_id: str) -> List[Reservation]:
+        """
+        Retrieves all reservations made by a specific user.
+        """
+        return [res for res in self._reservations.values() if res.guest_id == user_id]
+
     def clear(self):
         """A helper method for testing to clear the repository."""
         self._reservations.clear()

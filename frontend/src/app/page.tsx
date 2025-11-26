@@ -1,4 +1,5 @@
 import styles from './Home.module.css';
+import Link from 'next/link';
 
 type Caravan = {
   id: string;
@@ -31,10 +32,12 @@ export default async function Home() {
       <ul className={styles.caravanList}>
         {caravans.map((caravan) => (
           <li key={caravan.id} className={styles.caravanItem}>
-            <h2 className={styles.caravanName}>{caravan.name}</h2>
-            <p className={styles.caravanDetails}>
-              Location: {caravan.location} | Price: ${caravan.price}/day | Rating: {caravan.rating} ★
-            </p>
+            <Link href={`/caravans/${caravan.id}`} className={styles.caravanLink}>
+              <h2 className={styles.caravanName}>{caravan.name}</h2>
+              <p className={styles.caravanDetails}>
+                Location: {caravan.location} | Price: ${caravan.price}/day | Rating: {caravan.rating} ★
+              </p>
+            </Link>
           </li>
         ))}
       </ul>

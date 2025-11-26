@@ -1,3 +1,5 @@
+print("User Model v2.0 loaded...")
+print("User Model v2.0 loaded...")
 # src/models/user.py
 import uuid
 from enum import Enum
